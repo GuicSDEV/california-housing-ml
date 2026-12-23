@@ -27,7 +27,7 @@ y = df["MedHouseVal"]
 train_X, val_X, train_y, val_y = train_test_split(X, y, test_size=0.2, random_state=0)
 
 # 4. Árvore de decisão: buscar o melhor max_leaf_nodes
-candidate_max_leaf_nodes = [5, 25, 50, 100, 250, 500]
+candidate_max_leaf_nodes = [5, 25, 50, 100, 250, 500, 1000, 2500, 5000]
 best_tree_mae = float("inf")
 best_tree_size = None
 

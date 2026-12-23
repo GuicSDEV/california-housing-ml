@@ -39,8 +39,25 @@ python main.py
 
 | Modelo | MAE | Erro médio aproximado |
 |---|---|---|
-| Árvore de decisão (melhor: XXX folhas) | X.XXXX | ~$XX,XXX |
-| Random Forest (padrão) | X.XXXX | ~$XX,XXX |
+| Árvore de decisão (melhor: 1000 folhas) | 0.3976 | ~$39,764 |
+| Random Forest (padrão) | 0.3229 | ~$32,291 |
+
+A Random Forest errou **18,8% menos** que a melhor árvore.
+
+Erro da árvore para cada tamanho testado:
+
+| Folhas | 5 | 25 | 50 | 100 | 250 | 500 | 1000 | 2500 | 5000 |
+|---|---|---|---|---|---|---|---|---|---|
+| MAE | 0.6575 | 0.5344 | 0.4850 | 0.4541 | 0.4167 | 0.4065 | **0.3976** | 0.4146 | 0.4243 |
+
+O erro cai até 1000 folhas e volta a subir depois disso, sinal de overfitting.
+
+## Limitações
+
+- Testei só 9 tamanhos de árvore, então o ponto ideal pode estar entre 500 e 2500 folhas.
+- Escolhi o tamanho da árvore e medi o erro nos mesmos dados de validação, o que favorece um pouco a árvore.
+- Usei uma única divisão entre treino e validação. O próximo passo é usar validação cruzada.
+- Os dados são de 1990 e não servem para estimar preços atuais.
 
 ## O que aprendi
 
